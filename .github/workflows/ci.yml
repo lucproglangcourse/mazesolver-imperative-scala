@@ -30,8 +30,13 @@ jobs:
       - name: Compile project
         run: sbt compile
 
-      - name: Run tests with coverage
-        run: sbt "clean ; coverage ; test ; coverageReport"
+      - name: Run tests with coverage (upstream starter)
+        if: github.repository_owner == 'lucproglangcourse'
+        run: sbt --batch "clean ; coverage ; testOnly * -- --exclude-tags=expected-fail ; coverageReport ; coverageOff"
+
+      - name: Run full test suite with coverage (student fork)
+        if: github.repository_owner != 'lucproglangcourse'
+        run: sbt --batch "clean ; coverage ; test ; coverageReport ; coverageOff"
 
       - name: Verify package stage build
         run: sbt stage
