@@ -17,6 +17,6 @@ lazy val root = (project in file("."))
   .settings(
     name := "mazesolver-imperative",
     libraryDependencies ++= Seq(
-      "org.scalameta" %% "munit" % "1.3.6" % Test
+      "org.scalameta" %% "munit" % "1.3.1" % Test
     )
   )
