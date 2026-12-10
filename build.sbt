@@ -9,9 +9,8 @@ ThisBuild / scalacOptions ++= Seq(
   "-Wvalue-discard",
   "-Wnonunit-statement",
   "-Yexplicit-nulls",
-  "-Wsafe-init",
-  "-Werror"
-)
+  "-Wsafe-init"
+) ++ Option.when(sys.env.contains("CI"))("-Werror")
 
 lazy val root = (project in file("."))
   .enablePlugins(JavaAppPackaging)
