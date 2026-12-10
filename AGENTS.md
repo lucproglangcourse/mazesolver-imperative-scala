@@ -3,7 +3,7 @@
 ## Environment & Build
 - **Language**: Scala 3 (3.8.x+)
 - **Build Tool**: sbt (1.13.x+)
-- **Test Framework**: JUnit 5 (Jupiter) via `jupiter-interface`
+- **Test Framework**: MUnit
 - **Packaging**: `sbt-native-packager` (`JavaAppPackaging`)
 - **Code Coverage**: `sbt-scoverage`
 - **Primary Commands**:
@@ -93,11 +93,10 @@ The application provides an interactive `@main def main(mazeName: String = "defa
 
 ---
 
-## 6. Testing with JUnit (Jupiter)
-- Use JUnit Jupiter annotations (`org.junit.jupiter.api.*`).
-- Avoid curly braces in test classes and test methods; use indentation.
-- Write descriptive test method names with `@DisplayName`.
-- Prefer standard Jupiter assertions (`assertEquals`, `assertTrue`, `assertFalse`, `assertArrayEquals`).
+## 6. Testing with MUnit
+- Extend `munit.FunSuite` and register tests with descriptive names using `test("description"):`.
+- Use significant indentation in test classes and test bodies.
+- Use `assertEquals(obtained, expected)` for equality and `assert` for predicates. Compare array contents through sequences.
 - Maintain thorough test suites for procedural methods:
   - State transitions, movement, collection, and exit detection.
   - Parameter passing, aliasing, and call-by-name (`repeatUntilStopped`).
@@ -107,24 +106,19 @@ The application provides an interactive `@main def main(mazeName: String = "defa
 ```scala
 package mazesolver
 
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.Assertions.*
-import org.junit.jupiter.api.DisplayName
+/** Checks movement and its effect on the robot position. */
+class MazeSolverTest extends munit.FunSuite:
 
-class MazeSolverTest:
-
-  @Test @DisplayName("isWalkable returns true for open floor, false for walls")
-  def testIsWalkable(): Unit =
+  test("isWalkable returns true for open floor, false for walls"):
     val maze = parseMaze(Array("###", "#.#", "###"))
-    assertTrue(isWalkable(maze, 1, 1))
-    assertFalse(isWalkable(maze, 0, 0))
+    assert(isWalkable(maze, 1, 1))
+    assert(!isWalkable(maze, 0, 0))
 
-  @Test @DisplayName("moveRobot moves robot and mutates position array")
-  def testMoveRobot(): Unit =
+  test("moveRobot moves robot and mutates position array"):
     val maze = parseMaze(Array("###", "#..", "###"))
     val robot = Array(1, 1)
-    assertTrue(moveRobot(maze, robot, 'R'))
-    assertArrayEquals(Array(1, 2), robot)
+    assert(moveRobot(maze, robot, 'R'))
+    assertEquals(robot.toSeq, Seq(1, 2))
 ```
 
 ---

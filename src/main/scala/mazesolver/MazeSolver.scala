@@ -166,6 +166,7 @@ def playGame(
   // TODO: Execute moves string, deducting 1 energy per valid move, adding 3 per collected cell.
   // Track cells collected and whether the robot reached the exit.
   // Return (remainingEnergy, cellsCollected, reachedExit).
+  val _ = (maze, robot, moves)
   (startEnergy, 0, false)
 
 // ─── Part 2: Parameter passing and aliasing ──────────────────────────────────

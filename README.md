@@ -39,7 +39,7 @@ In this project, you will:
 3. **Analyze Parameter Passing & Aliasing**: Deepen your understanding of call-by-value evaluation, reference copying, aliasing, and why parameter variables cannot be rebound to alter the caller's reference.
 4. **Contrast Evaluation Strategies**: Explore Scala's call-by-name evaluation (`=> Boolean`) and see how it differs from call-by-value.
 5. **Implement Recursion & Trace Activation Records**: Implement a multi-way recursive flood fill (`revealReachable`), reason about base cases and termination guarantees, and draw call stack frames.
-6. **Apply Test-Driven Development (TDD)**: Work with JUnit 5 (Jupiter), interpret compiler contracts under strict typing (`-language:strictEquality`, `-Yexplicit-nulls`, `-Werror`), and write targeted unit tests for boundary conditions.
+6. **Apply Test-Driven Development (TDD)**: Work with MUnit, interpret compiler contracts under strict typing (`-language:strictEquality`, `-Yexplicit-nulls`, `-Werror`), and write targeted unit tests for boundary conditions.
 7. **Reflect on Architectural Paradigms**: Experience firsthand why a purely procedural approach with loosely associated arrays and scalar variables becomes unwieldy as software scales—setting the stage for Object-Oriented design and Algebraic Data Types in Project 2.
 
 ---
@@ -65,7 +65,7 @@ In this project, you will:
 │   └── test
 │       └── scala
 │           └── mazesolver
-│               └── MazeSolverTest.scala    # JUnit 5 Jupiter test suite
+│               └── MazeSolverTest.scala    # MUnit test suite
 └── README.md                               # Assignment specification & written report
 ```
 
