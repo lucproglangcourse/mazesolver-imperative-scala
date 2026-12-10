@@ -57,8 +57,10 @@ def findChar(maze: Array[Array[Char]], target: Char): Option[(Int, Int)] =
   * @return
   *   (maze, robot, energy, cellsCollected) where robot = Array(row, col)
   */
-def initGame(lines: Array[String] = defaultMazeLines, startEnergy: Int = 12)
-    : (Array[Array[Char]], Array[Int], Int, Int) =
+def initGame(
+    lines: Array[String] = defaultMazeLines,
+    startEnergy: Int = 12
+): (Array[Array[Char]], Array[Int], Int, Int) =
   val maze = parseMaze(lines)
   val (sr, sc) = findChar(maze, 'R').getOrElse((1, 1))
   maze(sr)(sc) = '.' // clear the start marker
@@ -310,11 +312,9 @@ def printHelp(): Unit =
                 println(render(maze, robot, energy, cellsCollected))
                 println(s"\n🎉  You escaped with $energy energy and $cellsCollected cell(s)!")
                 running = false
-            else
-              println("Blocked!")
+            else println("Blocked!")
         if running then println(render(maze, robot, energy, cellsCollected))
       case _ =>
         running = false
 
-  if energy <= 0 then
-    println("\n💀  Out of energy — stranded on the station!")
+  if energy <= 0 then println("\n💀  Out of energy — stranded on the station!")
