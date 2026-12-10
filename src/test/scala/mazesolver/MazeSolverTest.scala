@@ -1,9 +1,12 @@
 package mazesolver
 
+import scala.annotation.nowarn
+
 // ═══════════════════════════════════════════════════════════════════════════════
 // Part 1 — State and procedural abstraction
 // ═══════════════════════════════════════════════════════════════════════════════
 
+@nowarn("id=E176") // ignore unused warnings in test code
 class MazeSolverTest extends munit.FunSuite:
 
   // Small 5×5 maze used by most unit tests
@@ -122,8 +125,8 @@ class MazeSolverTest extends munit.FunSuite:
   test("collectCell picks up an energy cell"):
     val (maze, robot, _, _) = initGame(smallLines)
     // move to (1,3) where 'C' lives: R R
-    val _ = moveRobot(maze, robot, 'R')
-    val _ = moveRobot(maze, robot, 'R')
+    moveRobot(maze, robot, 'R')
+    moveRobot(maze, robot, 'R')
     assertEquals(collectCell(maze, robot), 1)
     assertEquals(maze(1)(3), '.', "Cell should become floor after collection")
 
@@ -133,8 +136,8 @@ class MazeSolverTest extends munit.FunSuite:
 
   test("collectCell cannot collect same cell twice"):
     val (maze, robot, _, _) = initGame(smallLines)
-    val _ = moveRobot(maze, robot, 'R')
-    val _ = moveRobot(maze, robot, 'R')
+    moveRobot(maze, robot, 'R')
+    moveRobot(maze, robot, 'R')
     assertEquals(collectCell(maze, robot), 1)
     assertEquals(collectCell(maze, robot), 0)
 
@@ -147,10 +150,10 @@ class MazeSolverTest extends munit.FunSuite:
   test("isAtExit is true when robot reaches E"):
     val (maze, robot, _, _) = initGame(smallLines)
     // Navigate to (3,3): D D R R
-    val _ = moveRobot(maze, robot, 'D')
-    val _ = moveRobot(maze, robot, 'D')
-    val _ = moveRobot(maze, robot, 'R')
-    val _ = moveRobot(maze, robot, 'R')
+    moveRobot(maze, robot, 'D')
+    moveRobot(maze, robot, 'D')
+    moveRobot(maze, robot, 'R')
+    moveRobot(maze, robot, 'R')
     assert(isAtExit(maze, robot))
 
   // ─── render ──────────────────────────────────────────────────────────────
@@ -163,7 +166,7 @@ class MazeSolverTest extends munit.FunSuite:
 
   test("render does not mutate maze"):
     val (maze, robot, energy, cells) = initGame(smallLines, 10)
-    val _ = render(maze, robot, energy, cells)
+    render(maze, robot, energy, cells)
     assertEquals(maze(robot(0))(robot(1)), '.', "Render should not change maze cells")
 
   // ─── playGame (integration) ──────────────────────────────────────────────
@@ -310,7 +313,7 @@ class FloodFillTest extends munit.FunSuite:
   test("revealReachable marks cells as revealed"):
     val maze = parseMaze(tinyLines)
     val revealed = makeRevealed(maze)
-    val _ = revealReachable(maze, revealed, 1, 1)
+    revealReachable(maze, revealed, 1, 1): Unit
     assert(revealed(1)(1))
     assert(revealed(1)(2))
     assert(revealed(2)(1))
@@ -331,7 +334,7 @@ class FloodFillTest extends munit.FunSuite:
   test("revealReachable already-revealed cell returns 0"):
     val maze = parseMaze(tinyLines)
     val revealed = makeRevealed(maze)
-    val _ = revealReachable(maze, revealed, 1, 1) // first pass
+    revealReachable(maze, revealed, 1, 1): Unit // first pass
     val secondPass = revealReachable(maze, revealed, 1, 1)
     assertEquals(secondPass, 0, "No new cells on second pass")
 
