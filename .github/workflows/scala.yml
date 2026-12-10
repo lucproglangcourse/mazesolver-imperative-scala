@@ -1,0 +1,44 @@
+name: Scala CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-java@v6
+      with:
+        distribution: 'temurin'
+        java-version: '25'
+    - uses: sbt/setup-sbt@v1
+
+    - name: Check code formatting
+      run: sbt scalafmtCheckAll
+
+    - name: Compile project
+      run: sbt compile
+
+    - name: Verify package stage build
+      run: sbt stage
+
+    - name: Create scoverage directory
+      run: mkdir -p "target/out/jvm/scala-3.9.0/${GITHUB_REPOSITORY##*/}/scoverage-data"
+
+    - name: Run tests (upstream demo baseline)
+      if: github.repository_owner == 'lucproglangcourse'
+      run: sbt --batch "coverage ; testOnly * -- --exclude-tags=expected-fail ; coverageReport"
+
+    - name: Run full test suite (student fork)
+      if: github.repository_owner != 'lucproglangcourse'
+      run: sbt --batch "coverage ; test ; coverageReport"
+
+    - uses: codecov/codecov-action@v7
+      env:
+        CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
