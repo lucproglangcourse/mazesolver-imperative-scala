@@ -125,6 +125,6 @@ class MazeSolverTest extends munit.FunSuite:
 
 ## 7. Continuous Integration & Code Coverage
 - **GitHub Actions**: Every pull request and push to main/master MUST pass the GitHub Actions CI pipeline ([`.github/workflows/ci.yml`](file:///.github/workflows/ci.yml)).
-- **Setup Actions**: Must use `actions/setup-java@v4` (JDK 21 Temurin) and `sbt/setup-sbt@v1`.
+- **Setup Actions**: Must use `actions/setup-java@v6` (Temurin JDK 25) and `sbt/setup-sbt@v1`.
 - **Coverage Tool**: `sbt-scoverage` plugin must be enabled in `project/plugins.sbt`.
 - **Coverage Standard**: High statement and branch coverage must be maintained. Run `sbt clean coverage test coverageReport` to verify coverage locally before pushing changes.
